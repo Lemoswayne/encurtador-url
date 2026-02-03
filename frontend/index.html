@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encurtador de URL</title>
+    <meta
+      name="description"
+      content="Encurte suas URLs de forma rápida e fácil"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-animation"></div>
+
+    <main class="container">
+      <div class="card">
+        <div class="card-header">
+          <div class="logo">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M13.5 12C13.5 15.18 10.93 17.75 7.75 17.75C4.57 17.75 2 15.18 2 12C2 8.82 4.57 6.25 7.75 6.25"
+                stroke="url(#gradient1)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M10 12C10 8.82 12.57 6.25 15.75 6.25C18.93 6.25 21.5 8.82 21.5 12C21.5 15.18 18.93 17.75 15.75 17.75"
+                stroke="url(#gradient2)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient
+                  id="gradient1"
+                  x1="2"
+                  y1="12"
+                  x2="13.5"
+                  y2="12"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#EC4899" />
+                </linearGradient>
+                <linearGradient
+                  id="gradient2"
+                  x1="10"
+                  y1="12"
+                  x2="21.5"
+                  y2="12"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#EC4899" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1>Encurtador de URL</h1>
+          <p class="subtitle">
+            Cole sua URL longa e transforme em um link curto e fácil de
+            compartilhar
+          </p>
+        </div>
+
+        <form id="shorten-form" class="form">
+          <div class="input-group">
+            <input
+              type="url"
+              id="url-input"
+              placeholder="Cole sua URL aqui..."
+              required
+              autocomplete="off"
+            />
+            <button type="submit" id="submit-btn">
+              <span class="btn-text">Encurtar</span>
+              <span class="btn-loader"></span>
+            </button>
+          </div>
+          <p id="error-message" class="error-message"></p>
+        </form>
+
+        <div id="result-container" class="result-container hidden">
+          <div class="result-card">
+            <p class="result-label">Sua URL encurtada:</p>
+            <div class="result-link-container">
+              <a href="#" id="short-url" target="_blank" class="short-url"></a>
+              <button id="copy-btn" class="copy-btn" title="Copiar URL">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="9"
+                    y="9"
+                    width="13"
+                    height="13"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <p id="copy-feedback" class="copy-feedback"></p>
+          </div>
+        </div>
+
+        <div id="history-container" class="history-container hidden">
+          <h2 class="history-title">Histórico</h2>
+          <ul id="history-list" class="history-list"></ul>
+          <button id="clear-history" class="clear-history-btn">
+            Limpar histórico
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
